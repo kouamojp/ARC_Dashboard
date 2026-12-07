@@ -78,6 +78,7 @@
 
 // PAGES
 @import "pages/userpages";
+@import "pages/tableau-de-bord";
 
 // COMPONENTS
 
@@ -100,3 +101,6 @@
 // DEMO
 // 
 @import "demo-ui/demo";
+
+// HABILLAGE ARCREANCES (aligné sur l'administration Backpack) — toujours en dernier
+@import "themes/arcreances-admin";

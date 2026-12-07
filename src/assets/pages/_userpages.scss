@@ -30,3 +30,179 @@
     }
   }
 }
+
+// CONNEXION — calquée sur la page de connexion de l'administration Backpack :
+// fond #f9fbfd, filet jaune en tête (rappel du bandeau), titre centré,
+// panneau blanc à filet fin, bouton jaune pleine largeur.
+
+.arc-connexion {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1rem;
+  background: #f9fbfd;
+  border-top: 4px solid #ffc107;
+  color: #1d2733;
+
+  &__colonne {
+    width: 100%;
+    max-width: 26rem;
+    margin: auto 0;
+    padding: 3rem 0 2rem;
+  }
+
+  &__logo {
+    margin: 0 0 1.75rem;
+    text-align: center;
+    font-size: 1.5rem;
+    line-height: 1;
+
+    b {
+      font-weight: 700;
+    }
+  }
+
+  &__titre {
+    margin: 0;
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -.01em;
+    color: #1d2733;
+  }
+
+  &__intro {
+    margin: .35rem 0 1.5rem;
+    text-align: center;
+    color: #5a6573;
+  }
+
+  &__panneau {
+    padding: 1.75rem 2rem 2rem;
+    background: #fff;
+    border: 1px solid #d9e2ef;
+    border-radius: .25rem;
+
+    fieldset {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    legend {
+      float: none;
+      width: auto;
+      margin-bottom: .5rem;
+      padding: 0;
+    }
+
+    .form-control {
+      min-height: 2.5rem;
+      border-color: #d9e2ef;
+      font-size: 1rem;
+
+      &::placeholder {
+        color: #6b7684;
+      }
+
+      &:focus {
+        border-color: #6a56e6;
+        box-shadow: 0 0 0 3px rgba(106, 86, 230, .15);
+      }
+    }
+  }
+
+  // Choix du profil : trois boutons accolés, le choisi en marine (couleur du menu).
+  &__profils {
+    display: flex;
+    border: 1px solid #d9e2ef;
+    border-radius: .25rem;
+    overflow: hidden;
+  }
+
+  &__profil {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    padding: .45rem .6rem;
+    background: #fff;
+    border: 0;
+    border-left: 1px solid #d9e2ef;
+    color: #1d2733;
+    font-size: .9375rem;
+    line-height: 1.2;
+    transition: background-color .15s ease, color .15s ease;
+
+    &:first-child {
+      border-left: 0;
+    }
+
+    &:hover:not(.est-choisi) {
+      background: #f5f7f9;
+    }
+
+    &.est-choisi {
+      background: #384c74;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    &:focus-visible {
+      position: relative;
+      outline: 2px solid #6a56e6;
+      outline-offset: -2px;
+    }
+  }
+
+  &__envoi {
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: #1d2733;
+
+    &:hover,
+    &:focus {
+      background: #e0a800;
+      border-color: #d39e00;
+      color: #1d2733;
+    }
+
+    &:disabled {
+      color: rgba(29, 39, 51, .7);
+    }
+  }
+
+  &__aide {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    font-size: .9375rem;
+    color: #5a6573;
+  }
+
+  &__pied {
+    margin: 0;
+    padding: 1.5rem 0;
+    font-size: .8125rem;
+    color: #5a6573;
+  }
+}
+
+@media (max-width: 420px) {
+  .arc-connexion__panneau {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  // Trois profils ne tiennent plus côte à côte : on les empile.
+  .arc-connexion__profils {
+    flex-direction: column;
+  }
+
+  .arc-connexion__profil {
+    border-left: 0;
+    border-top: 1px solid #d9e2ef;
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+}

@@ -60,22 +60,22 @@ export class SidebarComponent implements OnInit {
     switch (this.auth.profil()) {
       case 'debiteur':
         return [
-          {lien: '/debiteur/dashboard', libelle: 'Mon dossier', icone: 'pe-7s-graph'},
-          {lien: '/debiteur/dettes', libelle: 'Mes dettes', icone: 'pe-7s-cash'},
-          {lien: '/debiteur/paiements', libelle: 'Payer une dette', icone: 'pe-7s-credit'},
-          {lien: '/debiteur/recus', libelle: 'Mes reçus', icone: 'pe-7s-note2'}
+          {lien: '/debiteur/dashboard', libelle: 'Mon dossier', icone: 'la la-tachometer-alt'},
+          {lien: '/debiteur/dettes', libelle: 'Mes dettes', icone: 'la la-file-invoice-dollar'},
+          {lien: '/debiteur/paiements', libelle: 'Payer une dette', icone: 'la la-credit-card'},
+          {lien: '/debiteur/recus', libelle: 'Mes reçus', icone: 'la la-receipt'}
         ];
       case 'partenaire':
         return [
-          {lien: '/partenaire/dashboard', libelle: 'Tableau de bord', icone: 'pe-7s-graph'},
-          {lien: '/partenaire/debiteurs', libelle: 'Mon portefeuille', icone: 'pe-7s-portfolio'},
-          {lien: '/partenaire/dettes', libelle: 'Créances suivies', icone: 'pe-7s-cash'}
+          {lien: '/partenaire/dashboard', libelle: 'Tableau de bord', icone: 'la la-tachometer-alt'},
+          {lien: '/partenaire/debiteurs', libelle: 'Mon portefeuille', icone: 'la la-building'},
+          {lien: '/partenaire/dettes', libelle: 'Créances suivies', icone: 'la la-file-invoice-dollar'}
         ];
       case 'agent':
         return [
-          {lien: '/agent/dashboard', libelle: 'Tableau de bord', icone: 'pe-7s-graph'},
-          {lien: '/agent/debiteurs', libelle: 'Mes débiteurs', icone: 'pe-7s-users'},
-          {lien: '/agent/dettes', libelle: 'Dettes à recouvrer', icone: 'pe-7s-alarm'}
+          {lien: '/agent/dashboard', libelle: 'Tableau de bord', icone: 'la la-tachometer-alt'},
+          {lien: '/agent/debiteurs', libelle: 'Mes débiteurs', icone: 'la la-building'},
+          {lien: '/agent/dettes', libelle: 'Dettes à recouvrer', icone: 'la la-file-invoice-dollar'}
         ];
       default:
         return [];

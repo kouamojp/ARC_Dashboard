@@ -10,7 +10,7 @@
 
 @if (compteurs().en_retard) {
   <div class="alert alert-danger d-flex align-items-center" role="alert">
-    <i class="pe-7s-attention me-2 fs-4"></i>
+    <i class="la la-exclamation-circle me-2 fs-4"></i>
     <span>
       <strong>{{ compteurs().en_retard }} dette(s) en retard</strong>
       immobilisent {{ montantEnRetard() | montant }}.

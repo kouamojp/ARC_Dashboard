@@ -1,14 +1,15 @@
 <app-page-title
   [heading]="profil()?.societe_debitrice || 'Mon dossier'"
-  [subheading]="'Situation de vos dettes et interlocuteurs.'"
-  [icon]="'pe-7s-graph text-success'">
+  [subheading]="'Situation de vos dettes et interlocuteurs.'">
 </app-page-title>
 
 @if (erreur()) {
   <div class="alert alert-danger" role="alert">{{ erreur() }}</div>
 }
 
-<app-synthese-cartes [synthese]="synthese()" [chargement]="chargement()"></app-synthese-cartes>
+<div class="arc-feuille">
+  <app-synthese-cartes [synthese]="synthese()" [chargement]="chargement()"></app-synthese-cartes>
+</div>
 
 <div class="row">
   <!-- Identité -->

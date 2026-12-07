@@ -1,0 +1,753 @@
+// TABLEAU DE BORD — espaces débiteur, partenaire et agent
+//
+// Même grammaire que le tableau de bord de l'administration (recouvrement-app,
+// resources/views/vendor/backpack/base/dashboard.blade.php, préfixe .tdb) :
+//
+//   - des panneaux blancs à filet fin, sans ombre, rayon de 6 px ;
+//   - une seule famille, Source Sans, des libellés en casse de phrase ;
+//   - la couleur n'est jamais décorative : vert = encaissé, ambre = reste dû,
+//     rouge = en retard, gris hachuré = non reconnu.
+//
+// La bande d'ancienneté reste propre à l'espace client : elle étale le solde
+// de « à échoir » (ambre, dû mais pas en retard) jusqu'à « plus de 90 jours »
+// (rouge du retard), sur la même échelle que l'administration.
+
+:root {
+  --arc-encre: #1d2733;      // texte, chiffres
+  --arc-sourdine: #5a6573;   // texte secondaire
+  --arc-filet: #e1e5ea;      // filets, pistes vides
+  --arc-surface: #ffffff;
+  --arc-creux: #f5f7f9;      // fonds en retrait
+  --arc-action: #6a56e6;     // liens et boutons d'action (violet Backpack)
+  --arc-recu: #1c6b56;       // argent encaissé
+  --arc-recu-doux: #d7ebe4;
+  --arc-du: #e2a10b;         // reste dû
+  --arc-du-encre: #835700;
+  --arc-conteste: #c6ccd4;   // réclamé, non reconnu
+  --arc-retard: #b42318;     // impayé, échéance dépassée
+  --arc-retard-doux: #fdecea;
+  --arc-rayon: 6px;
+
+  // Échelle d'ancienneté : de l'ambre « dû » au rouge « en retard ».
+  --arc-age-0: #e2a10b;
+  --arc-age-1: #dc8a1f;
+  --arc-age-2: #cf6a27;
+  --arc-age-3: #c2462a;
+  --arc-age-4: #b42318;
+
+  // Anciens noms, conservés pour les feuilles de style de composants.
+  --arc-navy: var(--arc-action);
+  --arc-brume: var(--arc-filet);
+  --arc-ardoise: var(--arc-sourdine);
+  --arc-recouvre: var(--arc-recu);
+}
+
+// ---------------------------------------------------------------- libellés
+//
+// Libellé de donnée : discret, en casse de phrase, comme les <dt> de l'admin.
+
+.arc-etiquette {
+  font-size: .875rem;
+  font-weight: 400;
+  color: var(--arc-sourdine);
+}
+
+// ------------------------------------------------------------- en-tête de page
+//
+// Reprend .tdb-tete : titre de 1,75 rem, phrase de situation en sourdine.
+
+.app-page-title {
+  background: none !important;
+  padding: 1.5rem 0 1.25rem !important;
+  margin: 0 !important;
+
+  .page-title-wrapper {
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: .75rem 2rem;
+  }
+
+  .page-title-heading {
+    align-items: flex-end;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    color: var(--arc-encre);
+  }
+
+  .page-title-icon {
+    display: none;
+  }
+
+  .page-title-subheading {
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--arc-sourdine);
+    opacity: 1;
+    padding-top: .2rem;
+  }
+
+  .page-title-contexte {
+    display: block;
+    margin-top: .15rem;
+    font-size: .9375rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--arc-sourdine);
+  }
+
+  .page-title-actions {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+}
+
+// ------------------------------------------------------------------ la feuille
+//
+// Équivalent de .tdb-panneau : une surface blanche, un filet, pas d'ombre.
+
+.arc-feuille {
+  background: var(--arc-surface);
+  border: 1px solid var(--arc-filet);
+  border-radius: var(--arc-rayon);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  color: var(--arc-encre);
+  font-variant-numeric: tabular-nums;
+}
+
+// -------------------------------------------------- bande d'ancienneté
+//
+// Mise en page de .tdb-situation : titre discret, barre segmentée, légende.
+
+.arc-bande {
+  padding: 1.5rem 1.75rem 1.25rem;
+
+  &__tete {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+  }
+
+  &__titre {
+    margin: 0;
+    font-size: .9375rem;
+    font-weight: 400;
+    color: var(--arc-sourdine);
+  }
+
+  &__alerte {
+    margin-left: auto;
+    font-size: .9375rem;
+    color: var(--arc-sourdine);
+
+    b {
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--arc-retard);
+      margin-right: .3rem;
+    }
+  }
+
+  &__piste {
+    display: flex;
+    gap: 2px;
+    margin-top: 1rem;
+    height: 18px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--arc-creux);
+  }
+
+  &__seg {
+    min-width: 4px;
+    transform-origin: left center;
+
+    &--0 { background: var(--arc-age-0); }
+    &--1 { background: var(--arc-age-1); }
+    &--2 { background: var(--arc-age-2); }
+    &--3 { background: var(--arc-age-3); }
+    &--4 { background: var(--arc-age-4); }
+  }
+
+  &__axe {
+    display: flex;
+    gap: 2px;
+    margin-top: .9rem;
+  }
+
+  &__case {
+    overflow: hidden;
+    white-space: nowrap;
+    min-width: 4px;
+    padding-right: .75rem;
+    container-type: inline-size;
+
+    // Une tranche trop étroite pour son libellé se tait plutôt que de
+    // chevaucher sa voisine ; le détail reste dans l'infobulle du segment.
+    @container (max-width: 72px) {
+      .arc-etiquette,
+      .arc-bande__montant {
+        visibility: hidden;
+      }
+    }
+
+    .arc-etiquette {
+      display: block;
+    }
+  }
+
+  &__montant {
+    display: block;
+    font-weight: 600;
+    color: var(--arc-encre);
+  }
+
+  &__pied {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.25rem -1.75rem -1.25rem;
+    padding: 1rem 1.75rem;
+    border-top: 1px solid var(--arc-filet);
+  }
+
+  &__jauge {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--arc-creux);
+    overflow: hidden;
+
+    i {
+      display: block;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--arc-recu);
+      transform-origin: left;
+    }
+  }
+
+  &__part {
+    font-size: .9375rem;
+    color: var(--arc-sourdine);
+    white-space: nowrap;
+
+    b {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--arc-recu);
+      margin-right: .3rem;
+    }
+  }
+
+  &__vide {
+    margin: 1rem 0 0;
+    color: var(--arc-sourdine);
+  }
+}
+
+// Un seul moment animé, comme l'histogramme de l'admin : la bande se remplit.
+@media (prefers-reduced-motion: no-preference) {
+  .arc-bande__seg {
+    animation: arc-pousse .7s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .arc-bande__jauge i {
+    animation: arc-pousse .7s .3s cubic-bezier(.16, 1, .3, 1) both;
+  }
+}
+
+@keyframes arc-pousse {
+  from { transform: scaleX(.02); }
+  to { transform: scaleX(1); }
+}
+
+// ------------------------------------------------------------ rangée de chiffres
+//
+// Reprend .tdb-indicateurs : quatre colonnes séparées par des filets.
+
+.arc-chiffres {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--arc-filet);
+  border-bottom: 1px solid var(--arc-filet);
+  margin-bottom: -1px;
+}
+
+.arc-feuille > .arc-chiffres:first-child {
+  border-top: 0;
+}
+
+.arc-chiffres--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.arc-chiffre {
+  padding: 1rem 1.75rem 1.1rem;
+  border-left: 1px solid var(--arc-filet);
+
+  &:first-child {
+    border-left: 0;
+  }
+
+  &__valeur {
+    display: flex;
+    align-items: baseline;
+    gap: .3rem;
+    margin-top: .15rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--arc-encre);
+  }
+
+  &__devise {
+    font-size: .875rem;
+    font-weight: 400;
+    color: var(--arc-sourdine);
+  }
+
+  &__note {
+    margin-top: .15rem;
+    font-size: .8125rem;
+    color: var(--arc-sourdine);
+  }
+
+  &--sortie &__valeur { color: var(--arc-recu); }
+  &--du &__valeur { color: var(--arc-retard); }
+}
+
+// ------------------------------------------------------------------- les blocs
+
+.arc-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+
+  &--egal {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.arc-bloc {
+  padding: 1.25rem 1.5rem;
+  border-left: 1px solid var(--arc-filet);
+  min-width: 0;
+
+  &:first-child {
+    border-left: 0;
+  }
+
+  // .tdb-panneau-tete
+  &__tete {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    a {
+      font-size: .875rem;
+      white-space: nowrap;
+    }
+  }
+
+  &__titre {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--arc-encre);
+  }
+
+  &__vide {
+    margin: 0;
+    color: var(--arc-sourdine);
+  }
+}
+
+// Fiche d'identité, en pied de feuille.
+.arc-fiche {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2.25rem;
+  margin: 0;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--arc-filet);
+  background: var(--arc-creux);
+
+  > div {
+    min-width: 0;
+  }
+
+  dt {
+    font-size: .8125rem;
+    font-weight: 400;
+    color: var(--arc-sourdine);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--arc-encre);
+  }
+}
+
+// -------------------------------------------------------- file des relances
+//
+// Même dessin que .tdb-echeances : pastille de date, qui, combien.
+
+.arc-file {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: .65rem 0;
+    border-top: 1px solid var(--arc-filet);
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+
+  &__retard {
+    flex: none;
+    width: 3.25rem;
+    padding: .2rem 0 .25rem;
+    text-align: center;
+    line-height: 1.1;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--arc-retard);
+    background: var(--arc-retard-doux);
+    border: 1px solid #f3c2bd;
+    border-radius: 4px;
+
+    small {
+      display: block;
+      font-size: .75rem;
+      font-weight: 400;
+      color: var(--arc-retard);
+    }
+  }
+
+  &__qui {
+    min-width: 0;
+    flex: 1;
+
+    strong {
+      display: block;
+      font-weight: 600;
+      color: var(--arc-encre);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    span {
+      font-size: .8125rem;
+      color: var(--arc-sourdine);
+    }
+  }
+
+  &__solde {
+    font-weight: 600;
+    color: var(--arc-encre);
+    white-space: nowrap;
+  }
+}
+
+// ------------------------------------------------------- derniers mouvements
+
+.arc-mouv {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: .65rem 0;
+    border-top: 1px solid var(--arc-filet);
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+
+  &__date {
+    flex: none;
+    width: 3.25rem;
+    padding: .2rem 0 .25rem;
+    text-align: center;
+    line-height: 1.1;
+    border: 1px solid var(--arc-filet);
+    border-radius: 4px;
+
+    span {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--arc-encre);
+    }
+
+    small {
+      display: block;
+      font-size: .75rem;
+      color: var(--arc-sourdine);
+    }
+  }
+
+  &__quoi {
+    min-width: 0;
+    flex: 1;
+
+    strong {
+      display: block;
+      font-weight: 600;
+      color: var(--arc-encre);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    span {
+      display: block;
+      font-size: .8125rem;
+      color: var(--arc-sourdine);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__chiffres {
+    flex: none;
+    text-align: right;
+
+    span {
+      display: block;
+      line-height: 1.2;
+      font-weight: 600;
+      color: var(--arc-recu);
+    }
+
+    small {
+      font-size: .8125rem;
+      color: var(--arc-sourdine);
+    }
+  }
+}
+
+// ------------------------------------------------------ encours par débiteur
+//
+// Les barres reprennent .tdb-jauge : ambre pour le reste dû, rouge en retard.
+
+.arc-encours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    padding: .6rem 0;
+    border-top: 1px solid var(--arc-filet);
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+
+  &__ligne {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    margin-bottom: .35rem;
+  }
+
+  &__nom {
+    min-width: 0;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    color: var(--arc-encre);
+  }
+
+  &__val {
+    font-weight: 600;
+    color: var(--arc-encre);
+  }
+
+  &__piste {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--arc-creux);
+    overflow: hidden;
+
+    i {
+      display: block;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--arc-du);
+    }
+
+    &.est-en-retard i {
+      background: var(--arc-retard);
+    }
+  }
+}
+
+// ------------------------------------------------------- relevé (dl en colonnes)
+
+.arc-releve {
+  margin: 0;
+
+  > div {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    padding: .55rem 0;
+    border-top: 1px solid var(--arc-filet);
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+
+  dt {
+    flex: 1;
+    min-width: 0;
+    font-weight: 400;
+    color: var(--arc-sourdine);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--arc-encre);
+    white-space: nowrap;
+  }
+}
+
+// ------------------------------------------------------------------ squelette
+
+.arc-squelette {
+  border-radius: 3px;
+  background: var(--arc-creux);
+
+  &--bande {
+    height: 18px;
+    margin-top: 1rem;
+  }
+
+  &--chiffre {
+    height: 1.7rem;
+    margin-top: .3rem;
+    max-width: 160px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arc-squelette {
+    animation: arc-respire 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes arc-respire {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+// ------------------------------------------------------------------ responsive
+
+@media (max-width: 1199.98px) {
+  .arc-corps,
+  .arc-corps--egal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arc-bloc {
+    border-left: 0;
+    border-top: 1px solid var(--arc-filet);
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .arc-chiffres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arc-chiffre {
+    &:nth-child(odd) {
+      border-left: 0;
+    }
+
+    &:nth-child(n + 3) {
+      border-top: 1px solid var(--arc-filet);
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-page-title .page-title-heading {
+    font-size: 1.5rem;
+  }
+
+  .arc-bande {
+    padding: 1.25rem 1rem 1rem;
+
+    &__axe {
+      display: none; // sous 768 px les cases deviennent illisibles ; la barre reste.
+    }
+
+    // La jauge passe sous son libellé et son pourcentage au lieu de s'écraser.
+    &__jauge {
+      order: 3;
+      flex-basis: 100%;
+    }
+
+    &__pied {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin: 1rem -1rem -1rem;
+      padding: .9rem 1rem;
+    }
+
+    &__alerte {
+      margin-left: 0;
+    }
+  }
+
+  .arc-bloc,
+  .arc-chiffre {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .arc-chiffres {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arc-chiffre {
+    border-left: 0;
+
+    & + & {
+      border-top: 1px solid var(--arc-filet);
+    }
+  }
+}
