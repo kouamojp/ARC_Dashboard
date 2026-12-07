@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
-import { Debiteur, Dette, Partenaire, Rapport, Synthese } from '../models';
+import { Debiteur, Dette, Partenaire, Rapport, Recu, Synthese } from '../models';
 
 /**
  * Espace personnel du partenaire connecté.
@@ -28,6 +28,11 @@ export class PartenaireService {
   /** Null tant qu'aucun rapport n'a été produit (204 côté API). */
   rapport(): Observable<Rapport | null> {
     return this.http.get<Rapport | null>(`${this.base}/rapport`);
+  }
+
+  /** Versements des débiteurs suivis, du plus récent au plus ancien. */
+  recus(): Observable<Recu[]> {
+    return this.http.get<Recu[]>(`${this.base}/recus`);
   }
 
   synthese(): Observable<Synthese> {

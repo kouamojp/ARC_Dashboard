@@ -1,0 +1,120 @@
+<div class="arc-feuille">
+  <div class="arc-chiffres arc-chiffres--3">
+    <div class="arc-chiffre arc-chiffre--sortie">
+      <span class="arc-etiquette">Total des versements affichés</span>
+      <div class="arc-chiffre__valeur">{{ totalAffiche() | montant }}</div>
+    </div>
+    <div class="arc-chiffre">
+      <span class="arc-etiquette">Nombre de versements</span>
+      <div class="arc-chiffre__valeur">{{ recusAffiches().length }}</div>
+    </div>
+    <div class="arc-chiffre">
+      <span class="arc-etiquette">Dernier versement</span>
+      <div class="arc-chiffre__valeur">{{ dernierVersement() || '—' }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="main-card mb-3 card">
+  <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span>Historique des versements</span>
+
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      @if (annees().length > 1) {
+        <div class="btn-group btn-group-sm" role="group" aria-label="Filtrer par année">
+          <button type="button" class="btn"
+                  [class.btn-primary]="annee() === tous"
+                  [class.btn-outline-primary]="annee() !== tous"
+                  [attr.aria-pressed]="annee() === tous"
+                  (click)="annee.set(tous)">
+            Toutes
+          </button>
+          @for (a of annees(); track a) {
+            <button type="button" class="btn"
+                    [class.btn-primary]="annee() === a"
+                    [class.btn-outline-primary]="annee() !== a"
+                    [attr.aria-pressed]="annee() === a"
+                    (click)="annee.set(a)">
+              {{ a }}
+            </button>
+          }
+        </div>
+      }
+
+      @if (debiteursAvecVersements().length > 1) {
+        <select class="form-select form-select-sm w-auto"
+                aria-label="Filtrer par débiteur"
+                [value]="debiteur()"
+                (change)="debiteur.set($any($event.target).value)">
+          <option [value]="tous">Tous les débiteurs</option>
+          @for (d of debiteursAvecVersements(); track d.id) {
+            <option [value]="d.id">{{ d.societe_debitrice }}</option>
+          }
+        </select>
+      }
+
+      <input type="search" class="form-control form-control-sm" style="max-width: 230px;"
+             placeholder="Bordereau, débiteur…"
+             aria-label="Rechercher un versement"
+             [value]="recherche()"
+             (input)="recherche.set($any($event.target).value)">
+
+      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="imprimer()">
+        <i class="la la-print align-middle me-1" aria-hidden="true"></i>Imprimer
+      </button>
+    </div>
+  </div>
+
+  @if (chargement()) {
+    <div class="card-body text-center text-muted py-5">Chargement des versements…</div>
+  } @else {
+    <div class="table-responsive">
+      <table class="align-middle mb-0 table table-borderless table-striped table-hover">
+        <caption class="caption-top text-muted small px-3 pt-2">Montants en {{ devise }}, du plus récent au plus ancien</caption>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Débiteur</th>
+            <th>Dette</th>
+            <th>Bordereau</th>
+            <th>Mode</th>
+            <th class="text-end">Montant</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (recu of recusAffiches(); track recu.id) {
+            <tr>
+              <td class="text-nowrap">{{ recu.date || '—' }}</td>
+              <td><strong>{{ nomDebiteur(recu) }}</strong></td>
+              <td>{{ intituleDette(recu) }}</td>
+              <td>
+                <span class="font-monospace">{{ recu.bordereau }}</span>
+                @if (estEnLigne(recu)) {
+                  <span class="badge bg-primary ms-2">Payé en ligne</span>
+                }
+                @if (recu.commentaire) {
+                  <small class="text-muted d-block">{{ recu.commentaire }}</small>
+                }
+              </td>
+              <td>{{ recu.mode || '—' }}</td>
+              <td class="text-end fw-bold text-success text-nowrap">{{ recu.montant | montant: '' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center text-muted py-4">
+                @if (recus().length && filtresActifs()) {
+                  Aucun versement ne correspond à ces filtres.
+                  <button type="button" class="btn btn-link btn-sm p-0 align-baseline" (click)="reinitialiser()">
+                    Effacer les filtres
+                  </button>
+                } @else {
+                  Aucun versement enregistré pour le moment.
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

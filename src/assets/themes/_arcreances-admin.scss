@@ -325,7 +325,8 @@ a {
 }
 
 // Champ de recherche dans un en-tête de panneau : il garde sa largeur propre.
-.card-header .form-control {
+.card-header .form-control,
+.card-header .form-select {
   width: auto;
   font-size: .875rem;
   font-weight: 400;

@@ -67,6 +67,7 @@ export interface Recu {
   /** Date du versement, au format AAAA-MM-JJ. */
   date: string | null;
   dette_id: string | null;
+  debiteur_id: string | null;
   partenaire_id: string | null;
   /** Renseigné uniquement pour les reçus issus d'un paiement en ligne. */
   paiement_id: string | null;

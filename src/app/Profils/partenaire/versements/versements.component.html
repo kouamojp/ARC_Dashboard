@@ -1,0 +1,15 @@
+<app-page-title
+  [heading]="'Versements reçus'"
+  [subheading]="'Tous les versements de vos débiteurs sur vos créances, en ligne comme au guichet.'">
+</app-page-title>
+
+@if (erreur()) {
+  <div class="alert alert-danger" role="alert">{{ erreur() }}</div>
+}
+
+<app-liste-versements
+  [recus]="recus()"
+  [debiteurs]="debiteurs()"
+  [dettes]="dettes()"
+  [chargement]="chargement()">
+</app-liste-versements>

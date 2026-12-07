@@ -12,6 +12,7 @@ import { BandeAncienneteComponent } from './bande-anciennete/bande-anciennete.co
 import { BarresEncoursComponent } from './barres-encours/barres-encours.component';
 import { DerniersMouvementsComponent } from './derniers-mouvements/derniers-mouvements.component';
 import { FileRelancesComponent } from './file-relances/file-relances.component';
+import { ListeVersementsComponent } from './liste-versements/liste-versements.component';
 
 /**
  * Briques communes aux trois espaces profil.
@@ -27,7 +28,8 @@ import { FileRelancesComponent } from './file-relances/file-relances.component';
     BandeAncienneteComponent,
     BarresEncoursComponent,
     DerniersMouvementsComponent,
-    FileRelancesComponent
+    FileRelancesComponent,
+    ListeVersementsComponent
   ],
   imports: [
     SharedModule,
@@ -44,7 +46,8 @@ import { FileRelancesComponent } from './file-relances/file-relances.component';
     BandeAncienneteComponent,
     BarresEncoursComponent,
     DerniersMouvementsComponent,
-    FileRelancesComponent
+    FileRelancesComponent,
+    ListeVersementsComponent
   ]
 })
 export class ProfilsSharedModule { }

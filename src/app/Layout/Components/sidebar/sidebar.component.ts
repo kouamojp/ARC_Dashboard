@@ -69,13 +69,15 @@ export class SidebarComponent implements OnInit {
         return [
           {lien: '/partenaire/dashboard', libelle: 'Tableau de bord', icone: 'la la-tachometer-alt'},
           {lien: '/partenaire/debiteurs', libelle: 'Mon portefeuille', icone: 'la la-building'},
-          {lien: '/partenaire/dettes', libelle: 'Créances suivies', icone: 'la la-file-invoice-dollar'}
+          {lien: '/partenaire/dettes', libelle: 'Créances suivies', icone: 'la la-file-invoice-dollar'},
+          {lien: '/partenaire/versements', libelle: 'Versements reçus', icone: 'la la-receipt'}
         ];
       case 'agent':
         return [
           {lien: '/agent/dashboard', libelle: 'Tableau de bord', icone: 'la la-tachometer-alt'},
           {lien: '/agent/debiteurs', libelle: 'Mes débiteurs', icone: 'la la-building'},
-          {lien: '/agent/dettes', libelle: 'Dettes à recouvrer', icone: 'la la-file-invoice-dollar'}
+          {lien: '/agent/dettes', libelle: 'Dettes à recouvrer', icone: 'la la-file-invoice-dollar'},
+          {lien: '/agent/versements', libelle: 'Versements', icone: 'la la-receipt'}
         ];
       default:
         return [];
