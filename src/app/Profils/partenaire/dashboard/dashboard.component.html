@@ -26,7 +26,7 @@
   <div class="arc-corps arc-corps--egal">
     <section class="arc-bloc">
       <div class="arc-bloc__tete">
-        <span class="arc-etiquette">Encours par débiteur</span>
+        <h2 class="arc-bloc__titre">Encours par débiteur</h2>
         <a routerLink="/partenaire/debiteurs">Voir le portefeuille</a>
       </div>
       <app-barres-encours [lignes]="encours()"></app-barres-encours>
@@ -34,7 +34,7 @@
 
     <section class="arc-bloc">
       <div class="arc-bloc__tete">
-        <span class="arc-etiquette">Rapport d'activité</span>
+        <h2 class="arc-bloc__titre">Rapport d'activité</h2>
       </div>
 
       @if (rapport(); as r) {

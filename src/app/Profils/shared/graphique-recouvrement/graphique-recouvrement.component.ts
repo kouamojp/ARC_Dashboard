@@ -28,8 +28,8 @@ export class GraphiqueRecouvrementComponent {
       datasets: [
         {
           data: [s?.montant_verse ?? 0, Math.max(0, s?.solde ?? 0)],
-          backgroundColor: ['#3ac47d', '#d92550'],
-          hoverBackgroundColor: ['#34ad70', '#c11f47'],
+          backgroundColor: ['#1c6b56', '#e2a10b'],
+          hoverBackgroundColor: ['#145443', '#c98f09'],
           borderWidth: 0
         }
       ]

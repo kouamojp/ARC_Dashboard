@@ -41,7 +41,7 @@ export class PartenaireDashboardComponent {
 
   readonly surtitre = computed(() => {
     const nombre = this.debiteurs().length;
-    return nombre ? `Espace partenaire · ${nombre} débiteur(s)` : 'Espace partenaire';
+    return nombre ? `${nombre} débiteur(s) dans votre portefeuille` : '';
   });
 
   readonly resume = computed(() => {

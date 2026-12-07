@@ -5,7 +5,7 @@
       <div class="widget-subheading">{{ libellesProfils[auth.profil()!] }}</div>
     </div>
     <div ngbDropdown placement="bottom-right">
-      <button type="button" class="btn btn-link p-0" ngbDropdownToggle>
+      <button type="button" class="btn btn-link p-0" ngbDropdownToggle aria-label="Menu du compte">
         <img
           width="42"
           src="./assets/images/avatars/avatar.png"
@@ -31,7 +31,7 @@
           [disabled]="deconnexionEnCours()"
           (click)="seDeconnecter()"
         >
-          <i class="pe-7s-power me-2"></i>
+          <i class="la la-lock me-2" aria-hidden="true"></i>
           @if (deconnexionEnCours()) {
             Déconnexion…
           } @else {

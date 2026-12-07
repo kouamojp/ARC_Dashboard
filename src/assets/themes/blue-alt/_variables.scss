@@ -3,12 +3,12 @@
 $enable-caret: true;
 $enable-rounded: true;
 $enable-shadows: false;
-$enable-gradients: true;
+$enable-gradients: false;
 $enable-transitions: true;
 $enable-grid-classes: true;
 $enable-print-styles: false;
 
-$body-bg: #fff;
+$body-bg: #f9fbfd;
 
 // Colors
 
@@ -42,17 +42,19 @@ $grays: map-merge(
 );
 
 //--#{$color}
-$brand: #033C73;
+// Palette alignée sur l'administration Backpack (recouvrement-app) :
+// violet des actions, jaune du bandeau, vert/ambre/rouge du tableau de bord.
+$brand: #6a56e6;
 $indigo: #6610f2;
 $purple: #6f42c1;
 $pink: #e83e8c;
-$red: #C71C22;
+$red: #b42318;
 $orange: #fd7e14;
-$yellow: #DD5600;
-$green: #73A839;
+$yellow: #ffc107;
+$green: #1c6b56;
 $teal: #20c997;
 $cyan: #2FA4E7;
-$blue-light: #d5d9eb;
+$blue-light: #eef1f6;
 
 $primary: $brand;
 $secondary: $gray-400;
@@ -61,7 +63,7 @@ $info: $cyan;
 $warning: $yellow;
 $danger: $red;
 $light: $blue-light;
-$dark: $gray-800;
+$dark: #1d2733;
 $focus: $indigo;
 $alt: $purple;
 
@@ -85,16 +87,15 @@ $theme-colors: map-merge( $theme-colors, $custom-colors);
 
 // BOOTSTRAP OVERWRITES
 
-// Roboto était chargé dans index.html sans jamais être déclaré : l'application
-// tournait en fait sur la pile système. On pose ici la superfamille IBM Plex,
-// dont le condensé sert aux montants et la chasse fixe aux étiquettes.
-$font-family-sans-serif: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$font-family-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, "Courier New", monospace;
+// Une seule famille, comme l'administration : Source Sans (Source Sans 3,
+// successeur de Source Sans Pro servi par Backpack).
+$font-family-sans-serif: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$headings-font-weight: 600;
+$headings-color: #1d2733;
 
-$headings-font-weight: 400;
-
-$font-size-base: 0.88rem;
-$font-size-lg: ($font-size-base * 1.35);
+$font-size-base: 0.9375rem;
+$font-size-lg: ($font-size-base * 1.2);
 $font-size-sm: ($font-size-base * 1.1);
 $font-size-xs: ($font-size-base / 1.1);
 
@@ -104,13 +105,21 @@ $btn-focus-box-shadow: none;
 
 $pagination-focus-box-shadow: none;
 
-$body-color: $gray-700;
+$body-color: #1d2733;
+$input-bg: #fff;
+$input-border-color: #d9e2ef;
+$secondary-color: #5a6573;
+$border-color: #e1e5ea;
+$border-radius: .375rem;
+$border-radius-sm: .25rem;
+$border-radius-lg: .375rem;
 
 $card-cap-bg: $white;
-$card-border-color: rgba(darken($primary, 25%), .125);
+$card-bg: $white;
+$card-border-color: #e1e5ea;
 
 $dropdown-min-width: 15rem;
-$dropdown-link-hover-bg: #d1f3ff;
+$dropdown-link-hover-bg: #f1f3fb;
 $dropdown-item-padding-y: .4rem;
 $dropdown-padding-y: .65rem;
 
@@ -131,12 +140,13 @@ $input-group-addon-bg: lighten($dropdown-link-hover-bg, 3%);
 
 // Tables
 
-$table-accent-bg: rgba($black, .03);
-$table-hover-bg: $dropdown-link-hover-bg;
+$table-accent-bg: #f7f9fb;
+$table-striped-bg: #f7f9fb;
+$table-hover-bg: #f5f7f9;
 $table-active-bg: $table-hover-bg;
-$table-border-color: $gray-200;
-$table-head-bg: $gray-100;
-$table-head-color: $gray-600;
+$table-border-color: #e1e5ea;
+$table-head-bg: transparent;
+$table-head-color: #5a6573;
 $table-cell-padding: .55rem;
 $table-cell-padding-sm: .3rem;
 

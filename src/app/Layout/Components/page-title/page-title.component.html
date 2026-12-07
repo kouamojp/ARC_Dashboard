@@ -7,12 +7,12 @@
         </div>
       }
       <div>
-        @if (eyebrow) {
-          <span class="arc-etiquette page-title-eyebrow">{{ eyebrow }}</span>
-        }
-        {{ heading }}
+        <h1 class="page-title-texte">{{ heading }}</h1>
         @if (subheading) {
           <div class="page-title-subheading">{{ subheading }}</div>
+        }
+        @if (eyebrow) {
+          <span class="page-title-contexte">{{ eyebrow }}</span>
         }
       </div>
     </div>

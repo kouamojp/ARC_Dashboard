@@ -1,6 +1,6 @@
 <section class="arc-bande" aria-labelledby="arc-bande-titre">
   <div class="arc-bande__tete">
-    <span class="arc-etiquette" id="arc-bande-titre">Ancienneté du solde</span>
+    <h2 class="arc-bande__titre" id="arc-bande-titre">Ancienneté du solde</h2>
 
     @if (immobilise() > 0) {
       <span class="arc-bande__alerte">
@@ -36,7 +36,7 @@
   }
 
   <div class="arc-bande__pied">
-    <span class="arc-etiquette">Déjà rentré</span>
+    <span class="arc-etiquette">Déjà encaissé</span>
     <div
       class="arc-bande__jauge"
       role="progressbar"

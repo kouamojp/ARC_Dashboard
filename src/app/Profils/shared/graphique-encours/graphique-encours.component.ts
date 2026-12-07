@@ -35,8 +35,8 @@ export class GraphiqueEncoursComponent {
       {
         label: 'Encours',
         data: this.retenues().map(ligne => ligne.solde),
-        backgroundColor: '#3f6ad8',
-        hoverBackgroundColor: '#2f57b8',
+        backgroundColor: '#e2a10b',
+        hoverBackgroundColor: '#c98f09',
         borderWidth: 0,
         borderRadius: 3
       }

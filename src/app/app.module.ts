@@ -105,7 +105,13 @@ import {ThemeOptions} from './theme-options';
   providers: [
     ConfigService,
     ThemeOptions,
-    provideCharts(withDefaultRegisterables()),
+    // Graphiques dans la typographie et l'encre de l'administration.
+    provideCharts(withDefaultRegisterables(), {
+      defaults: {
+        color: '#5a6573',
+        font: {family: '"Source Sans 3", "Source Sans Pro", system-ui, sans-serif', size: 13}
+      }
+    }),
     provideHttpClient(withInterceptors([authInterceptor])),
     // Rejoue la session persistée avant le premier rendu, pour éviter
     // d'afficher brièvement un utilisateur déconnecté au rechargement.

@@ -1,36 +1,25 @@
 <app-page-title
   [heading]="'Mes reçus'"
-  [subheading]="'Justificatifs de tous vos versements, en ligne comme au guichet.'"
-  [icon]="'pe-7s-note2 text-success'">
+  [subheading]="'Justificatifs de tous vos versements, en ligne comme au guichet.'">
 </app-page-title>
 
 @if (erreur()) {
   <div class="alert alert-danger" role="alert">{{ erreur() }}</div>
 }
 
-<div class="row">
-  <div class="col-md-4">
-    <div class="main-card mb-3 card">
-      <div class="card-body text-center">
-        <div class="text-muted small text-uppercase">Total des reçus affichés</div>
-        <div class="fs-3 fw-bold text-success">{{ totalAffiche() | montant }}</div>
-      </div>
+<div class="arc-feuille">
+  <div class="arc-chiffres arc-chiffres--3">
+    <div class="arc-chiffre arc-chiffre--sortie">
+      <span class="arc-etiquette">Total des reçus affichés</span>
+      <div class="arc-chiffre__valeur">{{ totalAffiche() | montant }}</div>
     </div>
-  </div>
-  <div class="col-md-4">
-    <div class="main-card mb-3 card">
-      <div class="card-body text-center">
-        <div class="text-muted small text-uppercase">Nombre de reçus</div>
-        <div class="fs-3 fw-bold">{{ recusAffiches().length }}</div>
-      </div>
+    <div class="arc-chiffre">
+      <span class="arc-etiquette">Nombre de reçus</span>
+      <div class="arc-chiffre__valeur">{{ recusAffiches().length }}</div>
     </div>
-  </div>
-  <div class="col-md-4">
-    <div class="main-card mb-3 card">
-      <div class="card-body text-center">
-        <div class="text-muted small text-uppercase">Dernier versement</div>
-        <div class="fs-3 fw-bold">{{ dernierVersement() || '—' }}</div>
-      </div>
+    <div class="arc-chiffre">
+      <span class="arc-etiquette">Dernier versement</span>
+      <div class="arc-chiffre__valeur">{{ dernierVersement() || '—' }}</div>
     </div>
   </div>
 </div>
@@ -66,7 +55,7 @@
              (input)="recherche.set($any($event.target).value)">
 
       <button type="button" class="btn btn-sm btn-outline-secondary" (click)="imprimer()">
-        <i class="pe-7s-print align-middle me-1"></i>Imprimer
+        <i class="la la-print align-middle me-1"></i>Imprimer
       </button>
     </div>
   </div>

@@ -28,7 +28,7 @@
   <div class="arc-corps">
     <section class="arc-bloc">
       <div class="arc-bloc__tete">
-        <span class="arc-etiquette">À relancer en priorité</span>
+        <h2 class="arc-bloc__titre">À relancer en priorité</h2>
         <a routerLink="/agent/dettes">Toutes les dettes</a>
       </div>
       <app-file-relances [lignes]="relances()"></app-file-relances>
@@ -36,7 +36,7 @@
 
     <section class="arc-bloc">
       <div class="arc-bloc__tete">
-        <span class="arc-etiquette">Derniers mouvements</span>
+        <h2 class="arc-bloc__titre">Derniers mouvements</h2>
       </div>
       <app-derniers-mouvements [dettes]="dettes()" [debiteurs]="debiteurs()"></app-derniers-mouvements>
     </section>

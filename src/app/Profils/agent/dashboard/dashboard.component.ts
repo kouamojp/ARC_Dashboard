@@ -30,7 +30,7 @@ export class AgentDashboardComponent {
 
   readonly surtitre = computed(() => {
     const nombre = this.debiteurs().length;
-    return nombre ? `Espace agent · ${nombre} débiteur(s) assigné(s)` : 'Espace agent';
+    return nombre ? `${nombre} débiteur(s) assigné(s)` : '';
   });
 
   /** Indicateurs de suivi du portefeuille. */
